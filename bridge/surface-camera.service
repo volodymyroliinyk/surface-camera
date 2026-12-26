@@ -1,0 +1,11 @@
+[Unit]
+Description=Surface Camera bridge (OV9734 to virtual webcam, on demand)
+StartLimitIntervalSec=0
+
+[Service]
+ExecStart=/usr/bin/python3 %h/surface-camera/bridge/surface-camera-bridge.py
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=default.target

@@ -1,0 +1,21 @@
+--- a/src/ipa/ipu3/algorithms/tone_mapping.cpp
++++ b/src/ipa/ipu3/algorithms/tone_mapping.cpp
+@@ -8,6 +8,7 @@
+ #include "tone_mapping.h"
+ 
+ #include <cmath>
++#include <cstdlib>
+ #include <string.h>
+ 
+ /**
+@@ -94,7 +95,9 @@
+ 	 *
+ 	 * \todo Expose gamma control setting through the libcamera control API
+ 	 */
+-	gamma_ = 1.1;
++	static const char *env = std::getenv("SURFACE_CAMERA_GAMMA");
++	static const double envGamma = env ? std::atof(env) : 0.0;
++	gamma_ = envGamma >= 1.0 && envGamma <= 3.0 ? envGamma : 1.1;
+ 
+ 	if (context.activeState.toneMapping.gamma == gamma_)
+ 		return;

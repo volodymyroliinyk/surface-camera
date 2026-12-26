@@ -1,0 +1,11 @@
+--- a/src/ipa/ipu3/algorithms/agc.cpp
++++ b/src/ipa/ipu3/algorithms/agc.cpp
+@@ -52,7 +52,7 @@
+ static constexpr double kMinAnalogueGain = 1.0;
+ 
+ /* \todo Honour the FrameDurationLimits control instead of hardcoding a limit */
+-static constexpr utils::Duration kMaxExposureTime = 100ms;
++static constexpr utils::Duration kMaxExposureTime = 50ms;
+ 
+ /* Histogram constants */
+ static constexpr uint32_t knumHistogramBins = 256;

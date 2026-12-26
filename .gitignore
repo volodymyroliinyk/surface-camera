@@ -1,0 +1,32 @@
+# Third-party sources, fetched by scripts/00-fetch-and-build.sh
+/src/
+
+# Build output. build/ also holds the libcamera IPA signing key.
+/build/
+/opt/
+*.ko
+*.o
+*.pem
+
+# Private to this machine: hostname, paths, system details, photos of the room
+/logs/
+/frames/
+
+# List of packages added on this machine, rollback.sh --packages uses it.
+# Never commit: on another computer it would remove the wrong packages.
+/backup/
+
+# Working notes for the AI assistant
+/PROMPT.md
+/STATE.md
+/.claude/
+/CLAUDE.local.md
+
+# Python, editors, OS
+__pycache__/
+*.pyc
+/.idea/
+/.vscode/
+*.swp
+*~
+.DS_Store
